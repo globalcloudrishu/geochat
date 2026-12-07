@@ -1,0 +1,21 @@
+{
+  "name": "geochat-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capacitor native Android APK and iOS wrapper for GeoChat",
+  "scripts": {
+    "cap:add:android": "npx cap add android",
+    "cap:add:ios": "npx cap add ios",
+    "cap:sync": "npx cap sync",
+    "build:apk": "bash ./scripts/build-apk.sh",
+    "build:apk:win": "powershell -ExecutionPolicy Bypass -File ./scripts/build-apk.ps1"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/ios": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

@@ -1,0 +1,3 @@
+-keep class app.geochat.nativeapp.data.** { *; }
+-keep class io.socket.** { *; }
+-keep class org.webrtc.** { *; }

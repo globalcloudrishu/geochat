@@ -1,0 +1,19 @@
+{
+  "name": "cadence-communication-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cadence — Real-Time Video Calling & Messaging Platform (Next.js, MongoDB, Socket.IO, WebRTC, mediasoup)",
+  "scripts": {
+    "dev": "concurrently -n CLIENT,SIGNAL,MEDIA -c cyan,green,yellow \"npm run dev:client\" \"npm run dev:server\" \"npm run dev:media\"",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "dev:media": "npm --prefix mediasoup-server run dev",
+    "build": "npm --prefix server run build && npm --prefix mediasoup-server run build && npm --prefix client run build",
+    "start": "concurrently -n CLIENT,SIGNAL,MEDIA -c cyan,green,yellow \"npm --prefix client run start\" \"npm --prefix server run start\" \"npm --prefix mediasoup-server run start\"",
+    "install:all": "npm install && npm --prefix client install && npm --prefix server install && npm --prefix mediasoup-server install",
+    "typecheck": "npm --prefix server run typecheck && npm --prefix mediasoup-server run typecheck && npm --prefix client run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

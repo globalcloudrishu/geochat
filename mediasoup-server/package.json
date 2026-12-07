@@ -1,0 +1,26 @@
+{
+  "name": "@cadence/mediasoup-server",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/mediasoup-server/src/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@socket.io/redis-adapter": "^8.3.0",
+    "cadence-communication-platform": "file:..",
+    "dotenv": "^16.4.7",
+    "ioredis": "^5.4.2",
+    "jose": "^5.9.6",
+    "mediasoup": "^3.15.0",
+    "mongoose": "^8.9.5",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

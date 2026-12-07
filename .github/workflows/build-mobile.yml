@@ -1,0 +1,78 @@
+name: Build GeoChat Mobile Apps (Native Kotlin APK, WebView APK & iOS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      geochat_web_url:
+        description: 'Public HTTPS URL of your deployed GeoChat web app'
+        required: true
+        default: 'https://geochat.example.com'
+
+jobs:
+  native-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - name: Build True Native Kotlin GeoChat APK
+        run: |
+          cd android-native
+          gradle assembleDebug --no-daemon
+          mkdir -p ../client/releases
+          cp app/build/outputs/apk/debug/app-debug.apk ../client/releases/geochat-native-android.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geochat-native-android-apk
+          path: client/releases/geochat-native-android.apk
+
+  webview-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Build Capacitor WebView GeoChat APK
+        env:
+          GEOCHAT_WEB_URL: ${{ github.event.inputs.geochat_web_url }}
+        run: |
+          cd mobile
+          chmod +x scripts/build-apk.sh
+          ./scripts/build-apk.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geochat-webview-android-apk
+          path: client/releases/geochat-android.apk
+
+  ios-archive:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare Capacitor iOS project
+        env:
+          GEOCHAT_WEB_URL: ${{ github.event.inputs.geochat_web_url }}
+        run: |
+          cd mobile
+          npm install
+          npx cap add ios
+          npx cap sync ios
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO archive -archivePath build/GeoChat.xcarchive
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geochat-ios-xcarchive
+          path: mobile/build/GeoChat.xcarchive
